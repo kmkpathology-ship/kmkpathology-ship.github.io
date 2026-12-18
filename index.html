@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김민경병리과 검체수거신청</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="김민경 검체">
+<meta name="theme-color" content="#ffffff">
+<style>
+html,body{margin:0;height:100%;background:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe id="app" title="김민경병리과 검체수거신청" allow="camera; clipboard-write"></iframe>
+<script>
+var APP='https://script.google.com/macros/s/AKfycbzsM3HPHztBVpafzvpXRy_YOKOkFrNvDEejQUkJspP1YxJuanPGFQJUuLyaVDtTYPLNfA/exec';
+var q=location.search;
+/* 홈 화면 앱(안드로이드)은 시작 주소의 ?admin= 을 잃으므로, 직원 주소로 처음 열 때 기억해 둠 */
+try{
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  if(/[?&]admin=/.test(q))localStorage.setItem('kmk.q',q);
+  else if(!q&&standalone&&localStorage.getItem('kmk.q'))q=localStorage.getItem('kmk.q');
+}catch(e){}
+document.getElementById('app').src=APP+q;
+</script>
+</body>
+</html>
