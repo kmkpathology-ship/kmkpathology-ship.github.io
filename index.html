@@ -17,8 +17,26 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
+<div id="kakao" style="position:fixed;inset:0;z-index:9;background:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:28px;text-align:center;font:18px/1.6 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222">
+  <img src="icon-192.png" alt="" width="96" height="96" style="border-radius:22px">
+  <b style="font-size:21px">브라우저로 여는 중입니다</b>
+  <div id="kakaoMsg">자동으로 넘어가지 않으면<br>오른쪽 위(아이폰은 오른쪽 아래) <b>⋮ 또는 ⋯</b>를 누르고<br><b>다른 브라우저로 열기</b>(아이폰은 <b>Safari로 열기</b>)를 눌러 주세요.</div>
+  <button id="kakaoGo" style="font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:12px;background:#e52b2b;color:#fff">브라우저로 열기</button>
+  <a href="#" id="kakaoStay" style="color:#888;font-size:15px">카톡 안에서 그냥 쓰기</a>
+</div>
 <iframe id="app" title="김민경병리과 검체수거신청" allow="camera; clipboard-write"></iframe>
 <script>
+/* 카톡 안에서 열리면 홈 화면 추가가 안 되므로 휴대폰 기본 브라우저(크롬·사파리)로 넘김 */
+var KAKAO=/KAKAOTALK/i.test(navigator.userAgent);
+function openOut(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
+if(KAKAO&&!/[?&]stay=1/.test(location.search)){
+  var K=document.getElementById('kakao');K.style.display='flex';
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent))document.getElementById('kakaoMsg').innerHTML='자동으로 넘어가지 않으면<br>오른쪽 아래 <b>⋯</b>를 누르고<br><b>Safari로 열기</b>를 눌러 주세요.';
+  else document.getElementById('kakaoMsg').innerHTML='자동으로 넘어가지 않으면<br>오른쪽 위 <b>⋮</b>를 누르고<br><b>다른 브라우저로 열기</b>를 눌러 주세요.';
+  document.getElementById('kakaoGo').onclick=openOut;
+  document.getElementById('kakaoStay').onclick=function(e){e.preventDefault();K.style.display='none';startApp()};
+  openOut();
+}
 var APP='https://script.google.com/macros/s/AKfycbzsM3HPHztBVpafzvpXRy_YOKOkFrNvDEejQUkJspP1YxJuanPGFQJUuLyaVDtTYPLNfA/exec';
 var q=location.search;
 /* 홈 화면 앱(안드로이드)은 시작 주소의 ?admin= 을 잃으므로, 직원 주소로 처음 열 때 기억해 둠 */
@@ -27,7 +45,8 @@ try{
   if(/[?&]admin=/.test(q))localStorage.setItem('kmk.q',q);
   else if(!q&&standalone&&localStorage.getItem('kmk.q'))q=localStorage.getItem('kmk.q');
 }catch(e){}
-document.getElementById('app').src=APP+q;
+function startApp(){document.getElementById('app').src=APP+q}
+if(!(KAKAO&&!/[?&]stay=1/.test(location.search)))startApp();
 </script>
 </body>
 </html>
